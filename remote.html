@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>阅读遥控器</title>
+  <link rel="stylesheet" href="/remote.css">
+  <script defer src="/remote.js"></script>
+</head>
+<body>
+  <header>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M2 4h6q4 0 4 4v13q0-3-4-3H2zM22 4h-6q-4 0-4 4v13q0-3 4-3h6z"/>
+    </svg>
+    <h1>阅读遥控器</h1>
+    <span id="status" role="status">连接中</span>
+  </header>
+  <main>
+    <div id="guide" hidden>
+      <div class="gesture">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 17V3m-7 7 7-7 7 7M32 47v14m-7-7 7 7 7-7"/>
+          <circle cx="32" cy="32" r="9"/>
+        </svg>
+        <div><h2>单指滚动</h2><p>上滑向下读，下滑回看</p></div>
+      </div>
+      <div class="gesture">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M48 16 59 5m-11 0h11v11M16 48 5 59m0-11v11h11"/>
+          <circle cx="23" cy="41" r="7"/><circle cx="41" cy="23" r="7"/>
+        </svg>
+        <div><h2>双指缩放</h2><p>张开放大，捏合缩小</p></div>
+      </div>
+    </div>
+    <div id="message" role="status">
+      <h2 id="title">正在连接电脑</h2>
+      <p id="hint">请保持手机和电脑连接同一 Wi-Fi。</p>
+      <button id="retry" hidden>立即重试</button>
+    </div>
+  </main>
+  <footer>
+    <span id="tip">请先在电脑上切到 Word 文档</span>
+    <button id="tune" aria-haspopup="dialog" aria-controls="settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/>
+      </svg>灵敏度
+    </button>
+  </footer>
+  <dialog id="settings" aria-labelledby="settingsTitle">
+    <h2 id="settingsTitle">灵敏度</h2>
+    <label for="scrollRate">单指滚动 <output id="scrollValue" for="scrollRate"></output></label>
+    <input type="range" id="scrollRate" min="50" max="200" step="10" value="100">
+    <label for="zoomRate">双指缩放 <output id="zoomValue" for="zoomRate"></output></label>
+    <input type="range" id="zoomRate" min="50" max="200" step="10" value="100">
+    <div class="actions">
+      <button id="resetRates">恢复默认</button>
+      <button id="done">完成</button>
+    </div>
+  </dialog>
+  <i hidden></i><i hidden></i>
+</body>
+</html>
